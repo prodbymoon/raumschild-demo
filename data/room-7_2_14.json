@@ -1,0 +1,142 @@
+{
+  "room": "7.2.14",
+  "name": "Raum 7.2.14",
+  "building": "Haus 7",
+  "campus": "Altonaer Str.",
+  "capacity": 32,
+  "features": [
+    "Beamer",
+    "Whiteboard"
+  ],
+  "week": "KW 51 · 14.–18.12.2026",
+  "demo": true,
+  "note": "Demo-/Mock-Daten: keine echten Stundenplan-Daten. Zielarchitektur: derselbe Endpunkt liefert später echte Wochenbelegung aus Moses.",
+  "events": [
+    {
+      "date": "2026-12-14",
+      "start": "08:00",
+      "end": "09:30",
+      "course": "Mathematik I",
+      "format": "Vorlesung",
+      "group": "WIN 1A",
+      "lecturer": "Prof. Muster"
+    },
+    {
+      "date": "2026-12-14",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Programmieren (Python)",
+      "format": "Übung",
+      "group": "WIN 1B",
+      "lecturer": "Dr. Beispiel"
+    },
+    {
+      "date": "2026-12-14",
+      "start": "14:00",
+      "end": "15:30",
+      "course": "Webtechnologien",
+      "format": "Vorlesung",
+      "group": "AI 3A",
+      "lecturer": "Prof. Muster"
+    },
+    {
+      "date": "2026-12-15",
+      "start": "08:00",
+      "end": "09:30",
+      "course": "Mathematik I",
+      "format": "Übung",
+      "group": "WIN 1B",
+      "lecturer": "Dr. Beispiel"
+    },
+    {
+      "date": "2026-12-15",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Software-Engineering",
+      "format": "Vorlesung",
+      "group": "AI 1A",
+      "lecturer": "Prof. Beispielin"
+    },
+    {
+      "date": "2026-12-15",
+      "start": "14:00",
+      "end": "15:30",
+      "course": "IndiProWo-Raumschild",
+      "format": "Projektmeeting",
+      "group": "Team 10",
+      "lecturer": "Projektteam"
+    },
+    {
+      "date": "2026-12-16",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Programmieren (Python)",
+      "format": "Vorlesung",
+      "group": "WIN 1A",
+      "lecturer": "Dr. Beispiel"
+    },
+    {
+      "date": "2026-12-16",
+      "start": "12:00",
+      "end": "13:30",
+      "course": "Webtechnologien",
+      "format": "Übung",
+      "group": "AI 3B",
+      "lecturer": "Prof. Muster"
+    },
+    {
+      "date": "2026-12-17",
+      "start": "08:00",
+      "end": "09:30",
+      "course": "Mathematik I",
+      "format": "Vorlesung",
+      "group": "WIN 1A",
+      "lecturer": "Prof. Muster"
+    },
+    {
+      "date": "2026-12-17",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Datenschutz & IT-Recht",
+      "format": "Vorlesung",
+      "group": "WIN 2A",
+      "lecturer": "Prof. Demo"
+    },
+    {
+      "date": "2026-12-17",
+      "start": "14:00",
+      "end": "15:30",
+      "course": "Software-Engineering",
+      "format": "Tutorium",
+      "group": "AI 1B",
+      "lecturer": "Dr. Beispiel"
+    },
+    {
+      "date": "2026-12-17",
+      "start": "16:00",
+      "end": "17:30",
+      "course": "Webtechnologien",
+      "format": "Vorlesung",
+      "group": "AI 3A",
+      "lecturer": "Prof. Muster"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:30",
+      "course": "IndiProWo-Raumschild",
+      "format": "Projektworkshop",
+      "group": "Team 10",
+      "lecturer": "Projektteam"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Software-Engineering",
+      "format": "Vorlesung",
+      "group": "AI 1A",
+      "lecturer": "Prof. Beispielin"
+    }
+  ]
+}

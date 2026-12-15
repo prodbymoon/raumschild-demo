@@ -1,0 +1,87 @@
+{
+  "room": "7.3.22",
+  "name": "Raum 7.3.22",
+  "building": "Haus 7",
+  "campus": "Altonaer Str.",
+  "capacity": 45,
+  "features": [
+    "Beamer"
+  ],
+  "week": "KW 51 · 14.–18.12.2026",
+  "demo": true,
+  "note": "Demo-/Mock-Daten: keine echten Stundenplan-Daten. Zielarchitektur: derselbe Endpunkt liefert später echte Wochenbelegung aus Moses.",
+  "events": [
+    {
+      "date": "2026-12-14",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Bauphysik",
+      "format": "Vorlesung",
+      "group": "GB 2A",
+      "lecturer": "Prof. Plangip"
+    },
+    {
+      "date": "2026-12-14",
+      "start": "14:00",
+      "end": "15:30",
+      "course": "Baukonstruktion",
+      "format": "Übung",
+      "group": "GB 1A",
+      "lecturer": "Dr. Entwurf"
+    },
+    {
+      "date": "2026-12-15",
+      "start": "08:00",
+      "end": "09:30",
+      "course": "Bauphysik",
+      "format": "Übung",
+      "group": "GB 2B",
+      "lecturer": "Prof. Plangip"
+    },
+    {
+      "date": "2026-12-15",
+      "start": "12:00",
+      "end": "13:30",
+      "course": "Stadtplanung",
+      "format": "Vorlesung",
+      "group": "AR 3A",
+      "lecturer": "Prof. Kritzelei"
+    },
+    {
+      "date": "2026-12-16",
+      "start": "08:00",
+      "end": "09:30",
+      "course": "Baukonstruktion",
+      "format": "Vorlesung",
+      "group": "GB 1A",
+      "lecturer": "Dr. Entwurf"
+    },
+    {
+      "date": "2026-12-16",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "Bauphysik",
+      "format": "Labor",
+      "group": "GB 2A",
+      "lecturer": "Prof. Plangip"
+    },
+    {
+      "date": "2026-12-16",
+      "start": "14:00",
+      "end": "15:30",
+      "course": "Architekturgeschichte",
+      "format": "Vorlesung",
+      "group": "AR 1A",
+      "lecturer": "Prof. Kritzelei"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "10:00",
+      "end": "11:30",
+      "course": "IndiProWo-Raumschild",
+      "format": "Projektmeeting",
+      "group": "Team 10",
+      "lecturer": "Projektteam"
+    }
+  ]
+}

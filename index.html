@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raumplan FH Erfurt · Demo</title>
+<style>
+  :root{ --blue:#003B79; --petrol:#00A8A7; --ink:#1a1a1a; --muted:#66707a; --bg:#f4f6f8; --card:#fff; --line:#e3e7ea; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Liberation Sans',-apple-system,Roboto,Arial,sans-serif; }
+  header{ background:var(--blue); color:#fff; padding:14px 16px 12px; }
+  header .campus{ font-size:12px; opacity:.85; letter-spacing:.4px; text-transform:uppercase; }
+  header h1{ margin:2px 0 6px; font-size:22px; line-height:1.15; }
+  .chiprow{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:3px 10px; font-size:12px; }
+  .top-nav{ position:sticky; top:0; z-index:5; background:var(--blue); padding:0 12px 10px; display:flex; gap:8px; }
+  .tabbtn{ flex:1; padding:9px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; font-size:14px; }
+  .tabbtn.active{ background:#fff; color:var(--blue); border-color:#fff; font-weight:700; }
+  main{ padding:12px 12px 28px; max-width:760px; margin:0 auto; }
+  .dayhead{ display:flex; align-items:baseline; justify-content:space-between; margin:18px 2px 8px; }
+  .dayhead h2{ margin:0; font-size:15px; }
+  .dayhead .date{ font-size:12px; color:var(--muted); }
+  .dayhead.today h2{ color:var(--blue); }
+  .dayhead.today::after{ content:'Heute'; font-size:10px; background:var(--petrol); color:#fff; border-radius:999px; padding:2px 8px; margin-left:8px; }
+  .ev{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:8px 0; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .ev .time{ font-size:13px; font-weight:700; color:var(--blue); letter-spacing:.3px; }
+  .ev .course{ font-size:16px; margin-top:2px; }
+  .ev .meta{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .ev .meta span{ font-size:11px; background:#eef2f5; border-radius:6px; padding:2px 7px; color:#37505e; }
+  .ev .meta .doz{ transition:filter .15s; }
+  .ev.running{ border-color:var(--petrol); border-width:2px; background:#f0fbfb; }
+  .ev.running .time{ color:#017e7d; }
+  .ev .nowbadge{ font-size:10px; background:var(--petrol); color:#fff; border-radius:999px; padding:2px 8px; margin-left:6px; }
+  .free{ text-align:center; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:14px; padding:22px 10px; font-size:14px; }
+  .rooms{ display:grid; gap:10px; grid-template-columns:1fr; }
+  .roomlink{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; text-decoration:none; color:var(--ink); display:block; }
+  .roomlink b{ color:var(--blue); }
+  .roomlink .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+  .privacy{ position:fixed; right:12px; bottom:12px; background:var(--ink); color:#fff; border:none; border-radius:999px; padding:9px 14px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  footer{ text-align:center; color:var(--muted); font-size:11px; padding:10px 14px 90px; }
+  footer .demo{ display:inline-block; background:#fff3cd; color:#7a5b00; border-radius:6px; padding:2px 8px; font-weight:700; }
+  body.no-doz .doz{ filter:blur(5px); }
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="campus" id="campus">FH Erfurt · Stundenplan</div>
+  <h1 id="title">Wochenansicht</h1>
+  <div class="chiprow"><span class="chip" id="weekchip"></span><span class="chip" id="capchip"></span><span class="chip" id="featchip"></span></div>
+</header>
+<div class="top-nav" id="navbar" hidden>
+  <button class="tabbtn active" id="tab-week">Ganze Woche</button>
+  <button class="tabbtn" id="tab-day">Heute</button>
+</div>
+<main id="main"></main>
+<button class="privacy" id="btn-privacy">Dozenten: an</button>
+<footer>Quelle: <span class="demo">Demo-Daten</span> · Zielbetrieb: Wochen-Feed aus Moses · Stand <span id="stamp"></span></footer>
+<script>
+const qs = new URLSearchParams(location.search);
+const ROOM = qs.get('room');
+const DAYS = {0:'Mo',1:'Di',2:'Mi',3:'Do',4:'Fr',5:'Sa',6:'So'};
+const full = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+
+function evHTML(e, now){
+  const running = now >= e._s && now < e._e;
+  return `<div class="ev${running?' running':''}">
+    <div class="time">${e.start}–${e.end}${running?'<span class="nowbadge">läuft jetzt</span>':''}</div>
+    <div class="course">${e.course}</div>
+    <div class="meta"><span>${e.format||''}</span>${e.group?`<span>${e.group}</span>`:''}${e.lecturer?`<span class="doz">${e.lecturer}</span>`:''}</div>
+  </div>`;
+}
+function fmtDate(iso){ const [y,m,d]=iso.split('-'); return `${d}.${m}.`; }
+
+async function go(){
+  const url = ROOM ? `data/room-${ROOM.split('.').join('_')}.json` : 'data/rooms.json';
+  const res = await fetch(url); const d = await res.json();
+  if (d.demo) document.querySelector('footer .demo').textContent = 'Demo-Daten';
+  if (!ROOM){ // Raumliste
+    document.getElementById('title').textContent = 'Raum suchen';
+    document.getElementById('btn-privacy').hidden = true;
+    document.getElementById('main').innerHTML = `<div class="note" style="color:var(--muted);font-size:13px;margin:6px 2px 14px">Scan den QR-Code am Raum oder wähle einen Demo-Raum:</div>
+      <div class="rooms">` + d.rooms.map(r=>`
+        <a class="roomlink" href="?room=${encodeURIComponent(r.id)}">
+          <b>${r.name}</b> · ${r.building}
+          <div class="sub">${r.campus} · ${r.capacity} Plätze · ${r.features.join(', ')}</div>
+        </a>`).join('') + `</div>`;
+    return;
+  }
+  const today = new Date(); const todayIso = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const nowMin = today.getHours()*60 + today.getMinutes();
+  const evs = d.events.map(e=>{ e._s=+e.start.slice(0,2)*60 + +e.start.slice(3); e._e=+e.end.slice(0,2)*60 + +e.end.slice(3); return e; });
+  // Group by day, keep week order Mon-Fri
+  const byDay = {};
+  evs.forEach(e=>{ (byDay[e.date] = byDay[e.date]||[]).push(e); });
+  const weekDays = Object.keys(byDay).sort();
+  const showWeek = !qs.get('tab') || qs.get('tab')!=='day';
+  document.getElementById('title').textContent = d.name;
+  document.getElementById('campus').textContent = `${d.campus} · ${d.building}`;
+  document.getElementById('weekchip').textContent = d.week;
+  document.getElementById('capchip').textContent = `${d.capacity} Plätze`;
+  document.getElementById('featchip').textContent = d.features.join(', ');
+  document.getElementById('navbar').hidden = false;
+  document.getElementById('stamp').textContent = new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) + ' Uhr';
+
+  function renderWeek(){
+    document.getElementById('main').innerHTML = weekDays.map(iso=>{
+      const dayIdx = (new Date(iso+'T12:00:00').getDay());
+      const isToday = iso===todayIso;
+      const list = byDay[iso];
+      return `<div class="dayhead${isToday?' today':''}"><h2>${full[(dayIdx+6)%7]}</h2><span class="date">${fmtDate(iso)}</span></div>` +
+        (list.length ? list.map(e=>evHTML(e, nowMin)).join('') : `<div class="free">Keine Veranstaltungen</div>`);
+    }).join('');
+  }
+  function renderDay(){
+    const evsToday = byDay[todayIso] || [];
+    const idxD = new Date(todayIso+'T12:00:00').getDay();
+    document.getElementById('main').innerHTML =
+      `<div class="dayhead today"><h2>Heute, ${full[(idxD+6)%7]}</h2><span class="date">${fmtDate(todayIso)}</span></div>` +
+      (evsToday.length ? evsToday.map(e=>evHTML(e, nowMin)).join('') : `<div class="free">Heute keine Veranstaltungen</div>`);
+  }
+  renderWeek();
+  document.getElementById('tab-week').onclick = e=>{ setActive(e.target); renderWeek(); };
+  document.getElementById('tab-day').onclick  = e=>{ setActive(e.target); renderDay(); };
+  function setActive(btn){ document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('active', b===btn)); }
+}
+document.getElementById('btn-privacy').onclick = ()=>{
+  document.body.classList.toggle('no-doz');
+  const on = !document.body.classList.contains('no-doz');
+  document.getElementById('btn-privacy').textContent = on ? 'Dozenten: an' : 'Dozenten: aus';
+  if (on) document.getElementById('btn-privacy').textContent = 'Dozenten: an';
+  else document.getElementById('btn-privacy').textContent = 'Namen ausgeblendet';
+};
+go();
+</script>
+</body>
+</html>

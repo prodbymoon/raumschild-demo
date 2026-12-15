@@ -1,0 +1,49 @@
+{
+  "week": "KW 51 · 14.–18.12.2026",
+  "demo": true,
+  "note": "Demo-/Mock-Daten: keine echten Stundenplan-Daten. Zielarchitektur: derselbe Endpunkt liefert später echte Wochenbelegung aus Moses.",
+  "rooms": [
+    {
+      "id": "7.2.14",
+      "name": "Raum 7.2.14",
+      "building": "Haus 7",
+      "campus": "Altonaer Str.",
+      "capacity": 32,
+      "features": [
+        "Beamer",
+        "Whiteboard"
+      ]
+    },
+    {
+      "id": "7.3.22",
+      "name": "Raum 7.3.22",
+      "building": "Haus 7",
+      "campus": "Altonaer Str.",
+      "capacity": 45,
+      "features": [
+        "Beamer"
+      ]
+    },
+    {
+      "id": "1.4.11",
+      "name": "Raum 1.4.11",
+      "building": "Haus 1",
+      "campus": "Altonaer Str.",
+      "capacity": 18,
+      "features": [
+        "PC-Pool"
+      ]
+    },
+    {
+      "id": "AS.1.03",
+      "name": "Raum AS.1.03",
+      "building": "Haus AS",
+      "campus": "Leipziger Str. (Altstadt)",
+      "capacity": 60,
+      "features": [
+        "Beamer",
+        "Mikrofonanlage"
+      ]
+    }
+  ]
+}
